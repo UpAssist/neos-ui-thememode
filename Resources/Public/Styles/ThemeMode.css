@@ -180,3 +180,19 @@ html[data-neos-theme="light"] .neos .neos-button.neos-button-danger:not([disable
 html[data-neos-theme="light"] .neos button.neos-button-danger:not([disabled]):not(.neos-disabled):is(:hover, :active) {
     background-color: color-mix(in srgb, #ff460d 82%, #000);
 }
+
+/*
+ * Light: notifications (modules) and flash messages (content UI) sit on a
+ * coloured bar and keep white text, as in dark. The bar itself keeps white
+ * (the engine sees to that), but the heading and the close button take their
+ * white from rules without a background, which the engine maps to anthracite.
+ */
+html[data-neos-theme="light"] .neos #neos-notification-container.neos-notification-top > .neos-notification .neos-notification-content :is(.neos-notification-heading, .neos-expand-content, pre),
+html[data-neos-theme="light"] .neos #neos-notification-container.neos-notification-top > .neos-notification i.neos-close-button,
+html[data-neos-theme="light"] [class*="_flashMessage--"] :is([class*="_flashMessage__heading"], [class*="_flashMessage__icon"], [class*="_flashMessage__btnClose"], button, button *) {
+    color: #fff;
+}
+
+html[data-neos-theme="light"] [class*="_flashMessage__icon"] {
+    border-right-color: rgba(255, 255, 255, 0.3);
+}
